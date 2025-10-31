@@ -25,7 +25,7 @@ class Menu:
         Utils.formatarTexto("  4) Geração de arquivo CSV com os dados dos alunos", velocidade=0.04)
         print("🔺" * 30)
         Utils.formatarTexto("\n  Projeto acadêmico desenvolvido com foco em praticidade", velocidade=0.04)
-        Utils.formatarTexto("  e inovação no ensino. 🚀\n", velocidade=0.04)
+        Utils.formatarTexto("  e inovação no ensino. 🚀\n", velocidade=0.001)
         print("🔹" * 30)
         print()
 
@@ -45,7 +45,7 @@ class Menu:
             senhaInserida = getpass.getpass("          Senha: ").strip()
 
             if usuarioInserido == usuario and senhaInserida == senha:
-                Utils.formatarTexto(f"\n✅ Acesso concedido! Bem-vindo(a) ao CodeParaTodos, {usuario}.", velocidade=0.04)
+                Utils.formatarTexto(f"\n✅ Acesso concedido! Bem-vindo(a) ao CodeParaTodos, {usuario}.", velocidade=0.04 )
                 break
             else:
                 print("\n❌ Usuário ou senha incorretos. Tente novamente!\n")
@@ -161,7 +161,7 @@ class Menu:
         
          # Solicita e valida campos obrigatórios
         while True:
-            nome = input("👤  Nome: ").strip().upper()
+            nome = input("👤  Nome: ").strip().lower()
             # Verifica se o nome contém apenas letras e espaços
             if re.search(r"\d", nome):
                 Utils.formatarTexto("\n⚠️  O nome deve conter apenas letras. Tente novamente.\n", velocidade=0.03)
@@ -172,8 +172,8 @@ class Menu:
                 Utils.formatarTexto(f"\n⚠️  O nome não pode ter mais que {maxNome} caracteres!\n", velocidade=0.03)
                 continue
 
-            ra = input("🆔  RA: ").strip().upper()
-            turma = input("🏫  Turma: ").strip().upper()
+            ra = input("🆔  RA: ").strip().lower()
+            turma = input("🏫  Turma: ").strip().lower()
 
             if nome and ra and turma:
                 break
@@ -215,7 +215,7 @@ class Menu:
                 Utils.formatarTexto(f"\n✅  Aluno {nome} cadastrado com sucesso na disciplina {disciplina}!", velocidade=0.04)
                 break  # sai do loop
             elif resposta in ["n", "não", "nao"]:
-                Utils.formatarTexto("\n🚫  Aluno não cadastrado!", velocidade=0.03)
+                Utils.formatarTexto("\n🚫  Aluno não cadastrado!", velocidade=0.001)
                 break  # sai do loop e volta ao menu
             else:
                 Utils.formatarTexto("\n⚠️  Opção inválida. Digite 's' para sim ou 'n' para não.", velocidade=0.03)

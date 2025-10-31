@@ -16,15 +16,18 @@ class Cadastro:
         try:
             # Calcula a média
             media = Utils.media(nota1, nota2)
+            media_texto = str(media).replace('.', ',')
+            nota1_texto = str(nota1).replace('.', ',')
+            nota2_texto = str(nota2).replace('.', ',')
 
             # Cria um dicionário do aluno
             aluno = {
                 "Nome" : nome,
                 "RA" : ra,
                 "Turma" : turma,
-                "Nota1" : nota1,
-                "Nota2" : nota2,
-                "Média" : media,
+                "Nota1" : nota1_texto,
+                "Nota2" : nota2_texto,
+                "Média" : media_texto,
             }
 
             # Adiciona o aluno na fila
@@ -46,7 +49,7 @@ class Cadastro:
 
             # Abre o CSV no modo append ou cria se não existir
             with open (arquivoCsv, mode='a', newline = '', encoding = 'utf-8') as csvfile:
-                writer = csv.DictWriter(csvfile, fieldnames=campos)
+                writer = csv.DictWriter(csvfile, fieldnames=campos, delimiter=';')
 
                 # Se o arquivo não existir, escreve o cabeçalho
                 if not fileExist:
